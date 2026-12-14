@@ -1,6 +1,6 @@
 # Service Distance
 
-In small-town India the question that decides which mixer, geyser or air fryer you buy is often not price. It's whether the brand has an authorised service centre you can actually reach. My family in Kopargaon has bought "good" brands and then sent them to Nashik by bus for every repair. Online stores never tell you this before checkout.
+In small-town India the question that decides which mixer, geyser or air fryer to buy is often whether the brand has an authorised service centre you can actually reach. When I picked an air fryer for my mother in Kopargaon, I went for one with knobs and no screen because I wanted it easy to use and still working in ten years. Whether anyone nearby could fix it was the next question, and no shopping site answers it before checkout.
 
 Service Distance is a Fetch.ai agent that answers it. Send a brand, an appliance and your PIN code:
 
