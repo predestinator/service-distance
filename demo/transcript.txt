@@ -1,27 +1,53 @@
-> Philips air fryer 423601
-Philips air fryer near PIN 423601:
+> samsung fridge 423601
+Samsung refrigerator near PIN 423601:
 Far: repairs will mean couriering it or waiting for a pickup.
-- Sample: Philips authorised centre, Nashik Road, Station Road, Nashik Road (422101), about 81 km by road. (sample row, not checked)
-- Sample: Philips authorised centre, Ahmednagar, Savedi Road, Ahmednagar (414001), about 124 km by road. (sample row, not checked)
-- Sample: Philips authorised centre, Pune Camp, MG Road, Pune (411001), about 217 km by road. (sample row, not checked)
+- Authorised Samsung CE Service Center - Vibhuti NX, SNo 100/1, House No 5, Ground Floor, Plot No 35 & 36 Indira Nagar Nashik - 422010 (422010), about 92 km by road. 180057267864
+  source: https://servicecenter.samsungdigitalservicecenter.com/ce/authorised-samsung-ce-service-center-vibhuti-nx-repair-service-indira-nagar-nashik-472736/Home, checked 2026-12-14
+- Authorised Samsung CE Service Center - Sai Kanak Services, Flat No 2, 1st Floor, Sunil Apartment ND Patel Road Nashik - 422001 (422001), about 92 km by road. 180057267864
+  source: https://servicecenter.samsungdigitalservicecenter.com/ce/authorised-samsung-ce-service-center-sai-kanak-services-repair-service-nd-patel-road-nashik-472741/Home, checked 2026-12-14
+- Authorised Samsung CE Service Center - Vibhuti Enterprises, R No 55/1, Plot No 32, Sadanand Bungalow, Dnyaneshwar Nagar, More Clinic Malegaon Nashik - 423105 (423105), about 95 km by road. 180057267864
+  source: https://servicecenter.samsungdigitalservicecenter.com/ce/authorised-samsung-ce-service-center-vibhuti-enterprises-repair-service-malegaon-nashik-291958/Home, checked 2026-12-14
 
-> havells geyser 403001
-Havells water heater near PIN 403001:
+> philips trimmer 403001
+Philips trimmer near PIN 403001:
 Easy: an authorised centre is in your town.
-- Sample: Havells service partner, Panaji, 18th June Road, Panaji (403001), about 0 km by road. (sample row, not checked)
+- L P Services, Chalta No. 59, Krishna Kamal , Opp Cementry , St. Inez. Panaji , North Goa , Goa, Pincode-403001 (403001), about 3 km by road. 8322227790
+  source: https://www.philips.co.in/c-s/support/service-locator, checked 2026-12-14
+- E-Works, Shop No 9,Kadamba Arcade, Bldg B, Madgao - South Goa, Pincode-403601 (403601), about 35 km by road. 9225902505
+  source: https://www.philips.co.in/c-s/support/service-locator, checked 2026-12-14
+- New Star Aquatech, Shop No. S15 Royal Court Panch Bangla Area Near Rail Way Gate No.1 Shahupuri Kolhapur (416001), about 141 km by road. 0231-2667695/ 9960348318
+  source: https://www.philips.co.in/c-s/support/service-locator, checked 2026-12-14
 
-> prestige cooker 413709
-Prestige pressure cooker near PIN 413709:
+> v-guard geyser 416416
+V-Guard water heater near PIN 416416:
 Easy: an authorised centre is in your town.
-- Sample: Prestige Xclusive service desk, Shrirampur, Main Road, Shrirampur (413709), about 0 km by road. (sample row, not checked)
-- Sample: Prestige service centre, Nashik, College Road, Nashik (422001), about 129 km by road. (sample row, not checked)
+- Jay Ganesh Electricals, Sai Sadan Bldg. Old Krishnamai Road, Backside Of Arwade Highschool, Sangli (416416), about 3 km by road. 9096663331
+  source: https://www.vguard.in/home/dealer-service-network, checked 2026-12-14
+- Hrishikesh Electrical, 139/4/1, Flat No 04,Shivkrupa residency,Godoli,Shaunagar,Jagtapwadi, Near Renuka Kirana Stores, Satara (415001), about 145 km by road. 8485847881
+  source: https://www.vguard.in/home/dealer-service-network, checked 2026-12-14
+- Mauli Services, Gala No: 1, Naik Complex, Khaskilwada, Sawantwadi, Sindhudurg (416510), about 170 km by road. 9422615095/9604729485
+  source: https://www.vguard.in/home/dealer-service-network, checked 2026-12-14
 
-> kent RO 422605
-Kent water purifier near PIN 422605:
-Far: repairs will mean couriering it or waiting for a pickup.
-- Sample: Kent RO service, Pune, Shivajinagar, Pune (411001), about 158 km by road. (sample row, not checked)
-- Sample: Kent RO service, Mumbai Fort, DN Road, Fort, Mumbai (400001), about 208 km by road. (sample row, not checked)
+> panasonic ac 431001
+Panasonic air conditioner near PIN 431001:
+Easy: an authorised centre is in your town.
+- DIGITAL ELECTRONICS, Shop No. 1,2,3,4, C.T.S. No.3404 / A, Jahagirdar Meridiaan Aurangpura Bhaji Mandi Road, Juna Bazar Aurangabad, 431001 (431001), about 0 km by road. 0240-2346443
+  source: https://store.in.panasonic.com/service-centers, checked 2026-12-14
+- CSM INDUSTRIAL SOLUTION, Opp Ganpati Mandir AP/Pokhardi Ahmednagar Maharashtra, 414601 (414601), about 141 km by road. 7020705403
+  source: https://store.in.panasonic.com/service-centers, checked 2026-12-14
+- M G Refrigeration, Khadka road, Asha Hospital, near Munna teli house Bhusawal, Jalgaon MH, 425201 (425201), about 179 km by road. 9272107977
+  source: https://store.in.panasonic.com/service-centers, checked 2026-12-14
 
-> bajaj mixer
-Send a 6-digit PIN code with the brand, for example: Philips air fryer 423601
+> philips air fryer 423601
+None of the Philips centres I know of repair an air fryer. I only have what the brand's own locator lists.
+
+> kent ro 411001
+Kent water purifier near PIN 411001:
+Doable: a trip to the nearby city, or a technician visit if they cover your area.
+- Kent RO Systems Ltd branch, Hi Cliff Industrial Estate, Gate No-98, Village Kesnand, Wagholi, Pune (412207), about 42 km by road.
+  source: https://www.kent.co.in/pages/branch-locator, checked 2026-12-14
+- Kent RO Systems Ltd branch, 148,149 & 150 Laxmi Plaza Laxmi Industrial Estate Off: New Link Road Andheri (W) Mumbai (400053), about 168 km by road.
+  source: https://www.kent.co.in/pages/branch-locator, checked 2026-12-14
+- Kent RO Systems Ltd branch, 105, Laxmi Plaza Laxmi Industrial Estate Off.: New Link road Andheri (W) Mumbai (400053), about 168 km by road.
+  source: https://www.kent.co.in/pages/branch-locator, checked 2026-12-14
 

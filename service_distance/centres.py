@@ -17,6 +17,14 @@ class Centre:
     source_url: str
     checked_on: str
     verified: bool
+    point: tuple[float, float] | None = None
+
+
+def _point(row: dict) -> tuple[float, float] | None:
+    try:
+        return float(row["lat"]), float(row["lon"])
+    except (KeyError, TypeError, ValueError):
+        return None
 
 
 def load(path: Path = DATA) -> list[Centre]:
@@ -32,6 +40,7 @@ def load(path: Path = DATA) -> list[Centre]:
                 source_url=row["source_url"],
                 checked_on=row["checked_on"],
                 verified=row["verified"].strip().lower() == "yes",
+                point=_point(row),
             )
             for row in csv.DictReader(f)
         ]

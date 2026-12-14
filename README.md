@@ -5,15 +5,15 @@ In small-town India the question that decides which mixer, geyser or air fryer t
 Service Distance is a Fetch.ai agent that answers it. Send a brand, an appliance and your PIN code:
 
 ```
-> Philips air fryer 423601
-Philips air fryer near PIN 423601:
+> samsung fridge 423601
+Samsung refrigerator near PIN 423601:
 Far: repairs will mean couriering it or waiting for a pickup.
-- Sample: Philips authorised centre, Nashik Road, Station Road, Nashik Road (422101), about 81 km by road. (sample row, not checked)
-- Sample: Philips authorised centre, Ahmednagar, Savedi Road, Ahmednagar (414001), about 124 km by road. (sample row, not checked)
-- Sample: Philips authorised centre, Pune Camp, MG Road, Pune (411001), about 217 km by road. (sample row, not checked)
+- Authorised Samsung CE Service Center - Vibhuti NX, ... Indira Nagar Nashik - 422010 (422010), about 92 km by road. 180057267864
+  source: https://servicecenter.samsungdigitalservicecenter.com/ce/...-472736/Home, checked 2026-12-14
+...
 ```
 
-More examples are in `demo/transcript.txt`.
+More examples are in `demo/transcript.txt`. The same lookup runs as a static web page in `web/` (screenshot in `demo/static_page.png`).
 
 ## How it works
 
@@ -24,15 +24,31 @@ More examples are in `demo/transcript.txt`.
 
 The agent speaks Fetch.ai's standard chat protocol, so ASI:One and other agents can call it in plain text. Agents that prefer structure can send a `ServiceQuery(pincode, brand, category)` and get a `ServiceAnswer` back.
 
-## The centre data is a sample
+## Where the centres come from
 
-Every row in `data/centres.csv` right now is made up to exercise the code. The towns and PIN codes are real, the centre names are not, and each reply says "sample row, not checked". Brand locators (Philips, Havells and others) sit behind JavaScript widgets, and I haven't scraped them yet. To add a real centre, fill in `source_url` and `checked_on` and set `verified` to `yes`.
+`data/centres.csv` has 210 centres in Maharashtra and Goa, pulled on 14 Dec 2026 by `scripts/collect_centres.py` from each brand's own pages:
+
+| Brand | Rows | Source | What they repair |
+| --- | --- | --- | --- |
+| Samsung | 66 | servicecenter.samsungdigitalservicecenter.com, the locator samsung.com/in links to | TV, fridge, washing machine, AC, microwave |
+| Philips | 61 | philips.co.in service locator (data embedded in the page) | Personal care and mother-and-child products only |
+| Panasonic | 50 | store.in.panasonic.com/service-centers | All products (not broken down) |
+| V-Guard | 30 | vguard.in dealer and service network (its JSON endpoint) | All products (not broken down) |
+| Kent | 3 | kent.co.in branch locator | Water purifiers (branch offices) |
+
+Each row keeps its source page and the date it was pulled. Rows from a brand's own page are marked `verified`; anything else would be flagged in every reply as "not confirmed with the brand". There are none of those right now.
+
+Brands I tried and couldn't get yet: LG, Havells (its public locator lists dealers, not service centres), Crompton, Bajaj, Whirlpool, Prestige and Usha. Their locators load from scripts, sit behind bot checks, or only give a phone number. Many "Whirlpool service centre Mumbai" style sites that rank in search are not run by the brands, so they're left out on purpose.
+
+Philips kitchen appliances (air fryers, mixers) are serviced separately and aren't in the Philips list, so the agent says it has no centre for them rather than sending someone to a shaver repair shop.
+
+Some brands put the map pin for a centre in the wrong town. If a pin is more than 30 km from the centre's own PIN code, the agent goes by the PIN code.
 
 ## Running it
 
 ```
 pip install -r requirements.txt
-python -m pytest -q                                          # 23 tests, one starts two agents locally
+python -m pytest -q                                          # 33 tests, one starts two agents locally
 AGENT_SEED="any long phrase" python ask.py "havells geyser 423601"   # one question, no account needed
 ```
 
@@ -46,10 +62,23 @@ AGENT_SEED="a long private phrase you keep" MAILBOX=1 python agent.py
 
 Then open the Agent Inspector link it prints, sign in to Agentverse, and connect the mailbox. Keep the seed. It is the agent's identity, and a new seed means a new address.
 
+## The static page
+
+`web/` is a plain HTML page that runs the same lookup in the browser on cached data. `web/logic.js` is a port of `service_distance/answer.py`, and a test checks they give the same answers. `web/pins.json` places all 1,672 PIN codes in Maharashtra and Goa. To rebuild both data files after a refresh:
+
+```
+python scripts/collect_centres.py
+python scripts/build_pin_table.py
+python -m http.server -d web 8000      # then open http://localhost:8000/#samsung%20tv%20403601
+```
+
+To put it on Cloudflare Pages, create a Pages project with `web` as the output directory and no build command, or run `npx wrangler pages deploy web --project-name service-distance`. That needs a Cloudflare login.
+
 `DATA_GOV_IN_API_KEY` sets your own data.gov.in key. Without it the code uses the public sample key from data.gov.in, which is rate limited.
 
 ## Limits
 
 - Road distance is a straight line times 1.3. It's fine for a verdict, not for directions.
 - Some brands send technicians to your home instead of asking you to walk in. The CSV doesn't record that yet.
+- The public data.gov.in key returns at most 10 post offices per PIN and runs out after a few dozen requests, so the static page's PIN table is built from the full directory file instead. That file is a 2021 copy, and PIN codes already fetched live override it.
 - The pincode API drops about one TLS handshake in five, so fetches retry up to three times.

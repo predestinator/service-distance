@@ -1,10 +1,13 @@
+from pathlib import Path
+
 import pytest
 
 from service_distance import centres
-from service_distance.answer import answer, nearest, parse, verdict
+from service_distance.answer import answer, locate_centre, nearest, parse, verdict
 from service_distance.pins import PinLocator
 
-BRANDS = {"philips", "prestige", "havells", "bajaj", "kent"}
+BRANDS = {"philips", "prestige", "havells", "bajaj", "kent", "v-guard"}
+SAMPLE = Path(__file__).parent / "fixtures" / "centres_sample.csv"
 
 
 @pytest.fixture
@@ -17,7 +20,8 @@ def offline_pins():
 
 @pytest.fixture
 def all_centres():
-    return centres.load()
+    # Made-up centres in real towns; the logic tests shouldn't move when the real list is refreshed.
+    return centres.load(SAMPLE)
 
 
 @pytest.mark.parametrize("text,expected", [
@@ -26,6 +30,8 @@ def all_centres():
     ("kent RO, pin 400001", ("400001", "kent", "water purifier")),
     ("prestige cooker", (None, "prestige", "pressure cooker")),
     ("phone 9028289006 philips", (None, "philips", None)),
+    ("vguard stabilizer 422605", ("422605", "v-guard", "stabilizer")),
+    ("V-Guard fan 422605", ("422605", "v-guard", "fan")),
 ])
 def test_parse(text, expected):
     q = parse(text, BRANDS)
@@ -73,15 +79,31 @@ def test_category_filter_excludes_centres_that_do_not_fix_it(all_centres, offlin
 
 def test_brand_with_no_centre_for_that_appliance(all_centres, offline_pins):
     text = answer("prestige fan 423601", all_centres, offline_pins)
-    assert "No authorised service centre" in text
+    assert text.startswith("None of the Prestige centres I know of repair a fan.")
 
 
-def test_sample_rows_are_flagged(all_centres, offline_pins):
+def test_unconfirmed_rows_are_flagged(all_centres, offline_pins):
     text = answer("bajaj fan 403001", all_centres, offline_pins)
     assert "Margao" in text.splitlines()[2]
-    assert "(sample row, not checked)" in text
+    assert "(not confirmed with the brand)" in text
+    assert "source:" not in text
 
 
 def test_asks_for_missing_pieces(all_centres, offline_pins):
     assert "6-digit PIN" in answer("philips air fryer", all_centres, offline_pins)
     assert answer("air fryer 423601", all_centres, offline_pins).startswith("Which brand?")
+
+
+def test_map_pin_in_the_wrong_town_falls_back_to_pin_code(offline_pins):
+    c = centres.Centre("x", set(), "X", "", "423601", "", "", "", True, point=(19.9, 74.46))
+    assert locate_centre(c, offline_pins) == (19.9, 74.46)
+    c.point = (18.52, 73.86)  # Pune, 200 km from Kopargaon
+    assert locate_centre(c, offline_pins) == offline_pins.locate("423601")
+
+
+def test_real_list_answers_from_the_brands_own_pages(offline_pins):
+    real = centres.load()
+    lines = answer("philips trimmer 403001", real, offline_pins).splitlines()
+    assert lines[1].startswith("Easy")
+    assert "Panaji" in lines[2]
+    assert lines[3].strip() .startswith("source: https://www.philips.co.in/")

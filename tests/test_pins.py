@@ -20,6 +20,10 @@ def test_centroid_drops_swapped_and_far_coordinates():
     assert lon == pytest.approx(74.46, abs=0.01)
 
 
+def test_two_far_apart_offices_give_their_midpoint():
+    assert pins.centroid([office(19.0, 74.0), office(20.2, 75.2)]) == (19.6, 74.6)
+
+
 def test_centroid_of_nothing_usable_is_none():
     assert pins.centroid([office("NA", ""), office(0, 0)]) is None
 

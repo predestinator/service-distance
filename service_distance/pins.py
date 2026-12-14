@@ -58,6 +58,9 @@ def centroid(offices: list[dict]) -> tuple[float, float] | None:
     mlat = statistics.median(p[0] for p in pts)
     mlon = statistics.median(p[1] for p in pts)
     near = [p for p in pts if abs(p[0] - mlat) < MAX_SPREAD_DEG and abs(p[1] - mlon) < MAX_SPREAD_DEG]
+    if not near:
+        # Two offices far apart and nothing to break the tie: the PIN is unreliable either way.
+        return (round(mlat, 5), round(mlon, 5))
     return (round(statistics.mean(p[0] for p in near), 5), round(statistics.mean(p[1] for p in near), 5))
 
 

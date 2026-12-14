@@ -4,10 +4,10 @@ Ask before you buy an appliance: how far is the nearest authorised service centr
 
 Send a message with a brand, an appliance and a 6-digit Indian PIN code, for example:
 
-- Philips air fryer 423601
-- havells geyser 403001
-- prestige cooker 413709
+- samsung fridge 423601
+- philips trimmer 403001
+- v-guard geyser 416416
 
-You get a one-line verdict (easy, doable, far, or no centre at all) and the three nearest centres with rough road distance.
+You get a one-line verdict (easy, doable, far, or no centre at all) and the three nearest authorised centres with rough road distance and a link to the brand page each one came from.
 
-PIN locations come from the India Post directory on data.gov.in. The centre list is small and some rows are marked as not yet checked against the brand's own locator; those are flagged in every reply.
+Covers Samsung, Philips (personal care), Panasonic, V-Guard and Kent in Maharashtra and Goa, 210 centres pulled from the brands' own locators. PIN locations come from India Post's directory on data.gov.in.
