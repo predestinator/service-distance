@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Distance: who fixes it near you?</title>
+<meta name="description" content="Before you buy an appliance, check how far the brand's nearest authorised service centre is from your PIN code. Maharashtra and Goa.">
+<style>
+  :root { --ink: #1d2321; --muted: #5d6764; --line: #dde3e1; --bg: #f7f5f0; --card: #fff; --easy: #1f7a4d; --doable: #a8650c; --far: #b23a2e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+  .lede { color: var(--muted); margin: 0 0 28px; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  button { font: inherit; padding: 12px 18px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; cursor: pointer; }
+  .examples { margin: 10px 0 28px; font-size: .9rem; color: var(--muted); }
+  .examples a { color: inherit; margin-right: 10px; }
+  .result { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .result h2 { font-size: 1.1rem; margin: 0 0 6px; }
+  .verdict { font-weight: 600; margin: 0 0 14px; }
+  .easy { color: var(--easy); } .doable { color: var(--doable); } .far, .none { color: var(--far); }
+  ol { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 14px; }
+  .km { font-weight: 600; }
+  .meta { font-size: .85rem; color: var(--muted); }
+  .meta a { color: inherit; }
+  footer { margin-top: 36px; font-size: .85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Who fixes it near you?</h1>
+  <p class="lede">Type a brand, the appliance and your PIN code. You'll see how far the brand's nearest authorised service centres are, taken from the brand's own locator. Maharashtra and Goa for now.</p>
+  <form id="ask">
+    <input id="q" autocomplete="off" placeholder="samsung fridge 423601" aria-label="Brand, appliance and PIN code">
+    <button>Check</button>
+  </form>
+  <div class="examples">Try:
+    <a href="#samsung fridge 423601">samsung fridge 423601</a>
+    <a href="#philips trimmer 403001">philips trimmer 403001</a>
+    <a href="#v-guard geyser 416416">v-guard geyser 416416</a>
+    <a href="#panasonic ac 431001">panasonic ac 431001</a>
+  </div>
+  <div id="out" aria-live="polite"></div>
+  <footer>
+    <p>Distances are straight-line distance times 1.3, a rough guess at road distance. PIN code locations come from India Post's pincode directory on data.gov.in. Centre lists were pulled from Philips, Panasonic, Samsung, V-Guard and Kent's official pages on the date shown next to each one. Call before you go.</p>
+    <p>Also available as a Fetch.ai agent that other shopping agents can call.</p>
+  </footer>
+</main>
+<script type="module">
+  import { lookup } from "./logic.js";
+
+  const [centres, pins] = await Promise.all([fetch("centres.json").then((r) => r.json()), fetch("pins.json").then((r) => r.json())]);
+  const out = document.getElementById("out");
+  const input = document.getElementById("q");
+
+  function el(tag, attrs = {}, ...kids) {
+    const e = document.createElement(tag);
+    Object.assign(e, attrs);
+    e.append(...kids);
+    return e;
+  }
+
+  function show(text) {
+    input.value = text;
+    const r = lookup(text, centres, pins);
+    out.replaceChildren();
+    if (r.error) {
+      out.append(el("div", { className: "result" }, el("p", { textContent: r.error })));
+      return;
+    }
+    const list = el("ol");
+    for (const { centre: c, roadKm } of r.matches) {
+      const source = c.verified
+        ? el("span", {}, "From ", el("a", { href: c.source_url, textContent: new URL(c.source_url).hostname, rel: "noopener" }), `, checked ${c.checked_on}`)
+        : "Not confirmed with the brand";
+      list.append(el("li", {},
+        el("div", {}, el("span", { className: "km", textContent: `About ${Math.round(roadKm)} km: ` }), c.name),
+        el("div", { className: "meta", textContent: `${c.address} (${c.pincode})${c.phone ? " · " + c.phone : ""}` }),
+        el("div", { className: "meta" }, source)));
+    }
+    out.append(el("div", { className: "result" },
+      el("h2", { textContent: `${r.what} near PIN ${r.pincode}` }),
+      el("p", { className: `verdict ${r.verdict.level}`, textContent: r.verdict.text }),
+      r.matches.length ? list : ""));
+  }
+
+  document.getElementById("ask").addEventListener("submit", (e) => { e.preventDefault(); location.hash = input.value.trim(); });
+  window.addEventListener("hashchange", () => show(decodeURIComponent(location.hash.slice(1))));
+  if (location.hash.length > 1) show(decodeURIComponent(location.hash.slice(1)));
+</script>
+</body>
+</html>
